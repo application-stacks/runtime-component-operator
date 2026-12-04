@@ -662,7 +662,7 @@ func (r *ReconcilerBase) GenerateCMIssuer(namespace string, prefix string, CACom
 		caCert.Spec.CommonName = CACommonName
 		caCert.Spec.IsCA = true
 		caCert.Spec.SecretName = caCertSecretName
-		caCert.Spec.IssuerRef = certmanagermetav1.ObjectReference{
+		caCert.Spec.IssuerRef = certmanagermetav1.IssuerReference{
 			Name: prefix + "-self-signed",
 		}
 
@@ -827,7 +827,7 @@ func (r *ReconcilerBase) GenerateSvcCertSecret(ba common.BaseComponent, prefix s
 				svcCert.Spec.DNSNames = append(svcCert.Spec.DNSNames, "*."+bao.GetName()+"-headless")
 			}
 			svcCert.Spec.IsCA = false
-			svcCert.Spec.IssuerRef = certmanagermetav1.ObjectReference{
+			svcCert.Spec.IssuerRef = certmanagermetav1.IssuerReference{
 				Name: prefix + "-ca-issuer",
 			}
 			if customIssuerFound {
